@@ -9,7 +9,6 @@
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="data/metrics.js"></script>
 <script defer src="data/site-data.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -21,7 +20,7 @@
     <span class="brand-ver">3.0</span>
   </div>
   <nav aria-label="Main navigation">
-    <a href="#paper">Paper</a><a href="#method">Method</a><a href="#worlds">Worlds</a><a href="#renders">Renders</a><a href="#realtime">Real time</a><a href="#results">Results</a>
+    <a href="#paper">Paper</a><a href="#idea">Idea</a><a href="#cases">Cases</a><a href="#citation">Citation</a>
   </nav>
 </header>
 
@@ -31,17 +30,15 @@
 <section class="hero" id="overview" aria-label="WorldScape 3.0">
   <h1 class="rise" style="--d:0s">WorldScape <span class="v">3.0</span></h1>
   <p class="hero-subtitle rise" style="--d:.08s">Reality-Grounded Agentic World Models<br>for Open-Ended Interaction</p>
-  <div class="hero-tabs rise" style="--d:.16s" id="hero-tabs" role="tablist" aria-label="Scenario"></div>
-  <div class="carousel rise" style="--d:.26s" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Four rollouts from the streaming renderer">
-    <div class="hero-ambient" id="hero-ambient" aria-hidden="true"><i></i><i></i></div>
-    <div id="hero-media"></div>
-    <button class="carousel-arrow prev" id="hero-prev" type="button" aria-label="Previous scenario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-    <button class="carousel-arrow next" id="hero-next" type="button" aria-label="Next scenario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  <div class="ring rise" style="--d:.16s" id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Rendered rollouts, two per scene type">
+    <div class="ring-stage" id="ring-stage"></div>
+    <button class="ring-arrow prev" id="ring-prev" type="button" aria-label="Previous scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button class="ring-arrow next" id="ring-next" type="button" aria-label="Next scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
   </div>
-  <div class="carousel-caption rise" style="--d:.34s" id="hero-caption" aria-live="polite">
+  <div class="hero-tabs rise" style="--d:.26s" id="hero-tabs" role="tablist" aria-label="Scene type"></div>
+  <div class="ring-caption rise" style="--d:.34s" id="hero-caption" aria-live="polite">
     <h2 id="hero-label"></h2>
     <p id="hero-description"></p>
-    <div class="cap-meta" id="hero-meta"></div>
   </div>
 </section>
 
@@ -57,20 +54,6 @@
       <dt>Paper</dt>
       <dd><em>WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction</em>
         <span class="resource-detail pending">arXiv identifier to be added</span></dd>
-    </div>
-    <div>
-      <dt>Code</dt>
-      <dd><span class="pending">Repository link to be added</span></dd>
-    </div>
-    <div>
-      <dt>Model</dt>
-      <dd><span class="pending">Render World Model weights to be added</span>
-        <span class="resource-detail">5B geometry-conditioned renderer and its few-step causal student</span></dd>
-    </div>
-    <div>
-      <dt>Data</dt>
-      <dd><span class="pending">Corpus release to be added</span>
-        <span class="resource-detail">Engine capture, reconstructed white-box pairs, and recaptioned open-domain video</span></dd>
     </div>
     <div>
       <dt>Date</dt>
@@ -95,352 +78,72 @@
   </div>
 </section>
 
-<!-- ============ method ============ -->
-<section class="section bordered reveal" id="method" aria-label="Method">
+<!-- ============ idea ============ -->
+<section class="section bordered reveal idea" id="idea" aria-label="The idea">
   <div class="section-heading">
     <span class="eyebrow">The idea</span>
     <h2>Separate what a world is<br>from what it looks like.</h2>
-    <p>One authoritative state decides physical truth: a versioned, metric, executable white-box Scene IR. It hands the renderer depth, normals and visibility — and nothing else. Because appearance never feeds back into physics, the same world can look like anything without ceasing to be the same world.</p>
+    <p>WorldScape 3.0 keeps world structure and visual synthesis apart. An Agentic World Model builds, simulates and edits a white-box Scene IR; a Render World Model turns its geometry into video in real time; a structured memory scales the loop to many participants.</p>
   </div>
 
-  <div class="pillars">
-    <article style="--c: var(--accent)">
-      <h3><i></i>An executable, versioned Scene IR</h3>
-      <p>A scene is a metric world program: matte-clay geometry and editable material roles, compound colliders that keep carved openings passable, mechanical joints and grasp bindings, and reactive event rules. Continuous physics advances inside a revision; structural edits open a new one.</p>
-      <ul>
-        <li>Physics steps and structural revisions advance on separate clocks, so the world stays responsive while it changes shape.</li>
-        <li>Every proposed edit is checked for geometric and physical consistency before it takes effect — no pause, no reset.</li>
-        <li>The representation is modular: task goals, cross-world portals and appearance directives attach as new fields.</li>
-      </ul>
-    </article>
-    <article style="--c: var(--data)">
-      <h3><i></i>Construction, verification, expansion</h3>
-      <p>Depth Anything 3 supplies metric depth and camera calibration from the input image. A multimodal LLM plans layout and semantics region by region, while entity identity and visual memory stay in a separate structured store so language cannot hallucinate the world's history.</p>
-      <ul>
-        <li>An LLM-driven verification harness checks the draft against the image and depth, infers how things open and support each other, and runs physics checks until the scene is valid.</li>
-        <li>The world grows at its edges: as a participant approaches the boundary, neighbouring regions and terrain are synthesized and checked before joining the live scene.</li>
-        <li>Previously built objects are never rewritten by expansion.</li>
-      </ul>
-    </article>
-    <article style="--c: var(--render)">
-      <h3><i></i>A geometry-conditioned renderer</h3>
-      <p>A 5B flow-matching video model takes camera-axis depth, surface normals, an episode-initial reference frame and a window caption. Depth and normals share one gated control input, identity-initialized so training starts from their channel-wise average.</p>
-      <ul>
-        <li>Trained across 160 GPUs on one camera-space convention shared by engine capture, reconstruction and estimated geometry.</li>
-        <li>Six conditioning branches are sampled during training, including single-geometry and missing-reference cases — the basis of the conditioning study below.</li>
-        <li>Distilled into a four-step causal student with bounded KV history and turn-aware cache resets.</li>
-      </ul>
-    </article>
-    <article style="--c: var(--geo)">
-      <h3><i></i>Many players, one world</h3>
-      <p>A single authoritative simulation on the CPU advances the world exactly once per tick and publishes one shared snapshot. Each player's GPU lane rasterizes its own first-person proxy from that snapshot and drives an independent streaming renderer.</p>
-      <ul>
-        <li>Raw visual KV caches are never shared: they are entangled with camera pose and cause ghosting under novel views.</li>
-        <li>Instead, a four-tier structured memory — scene, asset, entity, instantaneous — is built deterministically from engine metadata.</li>
-        <li>Snapshot handoff is non-blocking: a slow lane skips to the newest snapshot rather than stalling everyone else.</li>
-      </ul>
-    </article>
-  </div>
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><span class="chapter-no">4.1</span><h3>Agentic World Model and interactive inference</h3></div>
+      <p>The world is a versioned, physically executable white-box Scene IR. From an opening frame and a prompt, Depth Anything 3 and a multimodal planner build a metric scene, a verification harness repairs it, and new regions are added as participants approach the boundary. Structural edits are verified before they take effect while physics and hand control keep running, and the live state drives the renderer asynchronously.</p>
+    </div>
+    <figure class="paper-figure" data-figure="agentic_runtime" data-title="Agentic World Model and interactive inference pipeline">
+      <figcaption><b>Agentic World Model and interactive inference pipeline.</b> (a) Build and expand. (b) Executable world: structural live edits (<i>v</i> → <i>v</i>+1) are separated from real-time physics and hand control (<i>k</i> → <i>k</i>+1). (c) Neural streaming: view-aware references, online prompts and adaptive white-box geometry drive the 5B Render World Model.</figcaption>
+    </figure>
+    <div class="chapter-aside">
+      <p>All assets from our Unreal Engine scenes are brought into one shared library for world construction, so a scene can use the buildings of one environment alongside the vehicles or props of another.</p>
+    </div>
+    <figure class="paper-figure narrow" data-figure="ue_asset_library" data-title="Unreal Engine asset library">
+      <figcaption><b>Unreal Engine asset library.</b> Low-poly white-box building elements, vegetation, vehicles, street furniture and small props.</figcaption>
+    </figure>
+  </article>
 
-  <div class="figure-switcher" data-group="method">
-    <figure class="switcher-figure" data-tab="Agentic runtime" data-figure="agentic_runtime" data-title="Agentic World Model and interactive inference pipeline">
-      <figcaption><b>Agentic World Model and interactive inference pipeline.</b> (a) Build and expand: photo, video or text inputs become a metric white-box scene, refined through an LLM-driven verification harness and expanded incrementally. (b) Executable world: a versioned Scene IR runs real-time physics alongside non-blocking live edits, click-on-video selection and embodied hand control. (c) Asynchronous neural streaming: adaptive geometry conditioning, online motion and hand prompts, and viewpoint-aware re-anchoring couple the live proxy to the renderer.</figcaption>
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><span class="chapter-no">4.2</span><h3>Training the Render World Model</h3></div>
+      <p>A bidirectional 5B renderer turns coarse geometry buffers into an RGB clip. Camera-axis depth and surface normals describe the visible geometry, an episode-initial frame anchors appearance, and a prompt describes the window. Depth and normals share one gated control input, and the model is trained with flow matching across 160 GPUs.</p>
+    </div>
+    <figure class="paper-figure" data-figure="render_training" data-title="Training and sampling with the 5B Render World Model">
+      <figcaption><b>Training and sampling with the 5B Render World Model.</b> Fused depth and normal features enter the DiT with the noisy video latent; reference tokens are prepended and text arrives through cross-attention. The split views on the right pair coarse geometry with the corresponding renders.</figcaption>
     </figure>
-    <figure class="switcher-figure" data-tab="Live editing" data-figure="agentic_editing" data-title="Live in-process editing pipeline">
-      <figcaption><b>Live in-process editing.</b> Edits arrive as natural language or as a click on the live video. Routine spatial adjustments resolve immediately; complex multi-step requests go to a multimodal planner. Changes apply reversibly to their target so the rest of the scene keeps simulating.</figcaption>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><span class="chapter-no">4.3</span><h3>Real-time causal distillation</h3></div>
+      <p>For interactive streaming, the bidirectional renderer is distilled into a few-step causal model in three stages: causal flow adaptation, causal ODE distillation and distribution-matching refinement. Within-chunk KV reuse, a bounded history and pose-anchored cache refresh keep long rollouts fast and free of ghosting, for real-time synthesis above 30 FPS.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="chapter-head">
+      <div class="chapter-title"><span class="chapter-no">4.4</span><h3>Multi-agent extension and structured memory</h3></div>
+      <p>One authoritative world on the CPU advances once per tick under a global clock. Each player's GPU lane extracts its own first-person white-box view from the shared snapshot and drives a dedicated streaming renderer.</p>
+    </div>
+    <figure class="paper-figure" data-figure="multiagent_pipeline" data-title="From white-box proxies to multi-agent online interaction">
+      <figcaption><b>From white-box proxies to real-time multi-agent interaction.</b> A single authoritative world aggregates every player's actions; shared snapshots fan out to parallel GPU lanes, one streaming world model per player.</figcaption>
     </figure>
-    <figure class="switcher-figure" data-tab="Render training" data-figure="render_training" data-title="Training and sampling with the Render World Model">
-      <figcaption><b>Training and sampling with the Render World Model.</b> The DiT receives fused depth and normal features alongside the noisy video latent, with reference tokens prepended and text supplied through cross-attention. Training supervises the predicted velocity under a flow-matching loss; at inference the ODE sampler integrates that velocity field from noise and a frozen VAE decoder maps the latent to RGB.</figcaption>
+    <div class="chapter-aside">
+      <p>Raw visual KV caches are entangled with camera pose, so the lanes share an explicit structured JSON memory instead, organised as a four-tier inverted pyramid: scene, asset, entity and instantaneous view-conditioned dynamics.</p>
+    </div>
+    <figure class="paper-figure" data-figure="memory_pyramid" data-title="Coarse-to-fine structured memory">
+      <figcaption><b>Coarse-to-fine inverted pyramid memory.</b> Left: four tiers from scene context down to instantaneous dynamics. Right: the aligned JSON schema with reference images, instance masks and spatial anchors.</figcaption>
     </figure>
-    <figure class="switcher-figure" data-tab="Distillation" data-figure="distillation" data-title="Progressive causal distillation">
-      <figcaption><b>Progressive causal distillation.</b> The bidirectional teacher is adapted to block-causal attention, then compressed into a four-step interval-averaged-velocity student, then refined by distribution matching over the student's own rollouts.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Multi-agent" data-figure="multiagent_pipeline" data-title="From white-box proxies to multi-agent online interaction">
-      <figcaption><b>From white-box proxies to multi-agent online interaction.</b> One authoritative world on the CPU maintains a unified physical space and global clock, aggregating every player's actions to advance the world once per tick. Shared snapshots fan out to parallel GPU lanes, where each player extracts an independent first-person white-box view and drives its own streaming renderer.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Structured memory" data-figure="memory_pyramid" data-title="Four-tier structured memory">
-      <figcaption><b>Coarse-to-fine inverted pyramid memory, aligned with its JSON representation.</b> Left: four tiers from macro scene context and reusable multi-view asset references down to spatially grounded logical entities and instantaneous view-conditioned dynamics. Right: the matching schema, with structured fields, multi-view reference images, instance masks and point/box anchors.</figcaption>
-    </figure>
-  </div>
+  </article>
 </section>
 
-<!-- ============ data engine ============ -->
-<section class="section bordered reveal" id="data" aria-label="Data engine">
-  <div class="section-heading">
-    <span class="eyebrow">Data engine</span>
-    <h2>Geometry a renderer<br>can actually trust.</h2>
-    <p>Three sources, one camera-space convention. A running engine renders simplified geometry from the exact camera and poses of the simulation step. A real clip is reconstructed into an editable scene and re-rendered along its recovered camera path. Open-domain footage gets depth and normals estimated on the same frames.</p>
+<!-- ============ cases ============ -->
+<section class="cases" id="cases" aria-label="Cases">
+  <div class="cases-heading reveal">
+    <span class="eyebrow">Cases</span>
+    <h2>Rendered from white-box worlds.</h2>
+    <p>Every clip is generated by the Render World Model from white-box depth and normals: engine captures, reconstructed real scenes, open-domain video, and engines it never saw in training.</p>
   </div>
-
-  <div class="metric-grid">
-    <div>
-      <span class="num">01</span>
-      <h3>Capture the step, not the frame</h3>
-      <p>After physics and animation advance, the capture plugin copies the camera projection, object transforms and skeletal poses into an auxiliary scene of simplified meshes. Records are joined by frame index, simulation time and snapshot id — a one-frame lag on a turning car would let a ray through its edge hit the road behind it.</p>
-    </div>
-    <div>
-      <span class="num">02</span>
-      <h3>Keep the openings open</h3>
-      <p>Mesh reduction simplifies broad surfaces but retains doorways, terrain profiles and the shapes that decide foreground occlusion. Sealing a doorway would put a wall in front of the camera along a path the character can walk.</p>
-    </div>
-    <div>
-      <span class="num">03</span>
-      <h3>Screen before you pair</h3>
-      <p>Clips are checked for exposure, colour and the worst sampled frame's clarity, then for shake, flicker and shot cuts. Normals are compared against surfaces back-projected from depth; sky is excluded using the depth estimator's own prediction. Duplicates land in the same split so nothing leaks.</p>
-    </div>
-    <div>
-      <span class="num">04</span>
-      <h3>Caption what the evidence shows</h3>
-      <p>For real video, a vision–language model describes the opening layout and changes, and a second pass assigns motion to the subject or the camera. For engine capture, deterministic rules read displacement, heading and the native instance image. A hand <em>grasps</em> a cylinder when attachment begins inside the window, and <em>holds</em> it when the next window opens with it already attached.</p>
-    </div>
-  </div>
-
-  <div class="figure-switcher" data-group="data">
-    <figure class="switcher-figure" data-tab="Synchronized views" data-figure="data_samples" data-title="Synchronized RGB, clay, normal and depth">
-      <figcaption><b>Synchronized views.</b> Village windows emit light in RGB while clay reveals the underlying facade; in the street scene the pavement darkens with distance in the depth image. Black marks invalid or overflow depth.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Scene coverage" data-figure="corpus_scale" data-title="Scene and activity coverage">
-      <figcaption><b>Scene and activity coverage.</b> Each panel draws from one category of engine trajectories. Street and town scenes repeatedly bring foreground objects across building facades; interior openings and uneven terrain constrain where a character can travel; driving and hand interaction bring moving bodies close to the camera.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Video to white-box" data-figure="whitebox_pairs" data-title="Frame-aligned white-box reconstructions">
-      <figcaption><b>Frame-aligned white-box reconstructions.</b> Each panel pairs a source frame with the rendering from its estimated camera. A–C show architectural layout, terrain relief and foreground occlusion; D–F show a train placed along its track, vehicle pose through a corner, and partial visibility of a destination scene during a transition.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Caption evidence" data-figure="annotation_evidence" data-title="From source evidence to training captions">
-      <figcaption><b>From source evidence to training captions.</b> (a) The marked roof appears larger at 8 s than at 3 s, and both frame samplings support forward camera travel across the clip. (b) Marks show the cylinder's visible bounds recorded by the engine: frame 48 precedes attachment at frame 49, and frame 120 falls in the next window, where it remains attached.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Proxy inspection" data-figure="ue_proxy_details" data-title="Proxy boundary inspection">
-      <figcaption><b>Proxy boundary inspection.</b> Moving proxy boundaries are checked against the native view so that silhouettes, occlusion ordering and openings in the simplified mesh match what the camera actually saw.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Asset library" data-figure="whitebox_assets" data-title="Reusable white-box asset library">
-      <figcaption><b>Reusable white-box assets.</b> Repeated objects with suitable silhouettes share a library mesh; scale, pose and contact with the supporting surface are fitted separately for each instance.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ interactive worlds ============ -->
-<section class="section bordered reveal" id="worlds" aria-label="Interactive worlds">
-  <div class="section-heading">
-    <span class="eyebrow">Interactive showcase</span>
-    <h2>A photograph,<br>then a place you can stay in.</h2>
-    <p>Four scenarios exercise the full loop end to end: hold the route fixed and vary appearance; build a world from one photo and walk out past its edge; edit the world while it runs; reach out and grasp something.</p>
-  </div>
-
-  <div class="figure-switcher" data-group="scenarios">
-    <figure class="switcher-figure tall" data-tab="S1 · Appearance transfer" data-figure="magic_village" data-title="S1: multi-reference appearance transfer along a fixed route">
-      <figcaption><b>S1 — Multi-reference appearance transfer along a fixed route.</b> Columns are four matched timestamps on the same two-minute trajectory through <em>Magic Village</em>. The upper rows are the shared clay, normal and depth inputs; each lower row begins with an appearance anchor and shows its rendered output at the same four moments. At 6 s the lavender anchor lights the windows warm while the cobalt anchor bathes the identical lane in cool caustics; at 117 s the stylized rows still align to thin railings and roof edges.</figcaption>
-    </figure>
-    <figure class="switcher-figure tall" data-tab="S1 · Dense urban route" data-figure="hong_kong_v2" data-title="S1: the Hong Kong V2 route under six reference conditions">
-      <figcaption><b>S1 — The same test on a dense urban route.</b> Four columns sample the approach to a footbridge, a staircase, the underpass and a long building frontage. The top three rows give the shared geometry. Changing the reference changes both the palette and the plausible surface detail along the road — a wet-night anchor renders dark reflective pavement with amber highlights where an alpine anchor puts roadside greenery.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="S2 · One photograph" data-figure="photo_cases" data-title="S2a: executable white-box scenes from single photographs">
-      <figcaption><b>S2a — Executable scenes recovered from single photographs.</b> Each column pairs the input photograph with the calibrated Scene IR rendered from its estimated source camera. The office keeps its central column and partition layout; the city street recovers the road corridor and relative building heights; the night frontage retains the stepped overhang and recessed openings despite harsh illumination.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="S2 · Expansion and portals" data-figure="expansion_portal" data-title="S2b: continuous expansion and cross-world portals">
-      <figcaption><b>S2b — Walking out past the edge of the photograph.</b> Top: a single-photo coastal world traversed along roadway geometry that is extended ahead of the moving vehicle, with the synchronized white-box proxy inset at bottom left. Bottom: approaching a revision-pinned portal prewarms the destination in the background and transitions from the sunlit coastal world into a neon urban one without halting simulation or streaming.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="S3 · Live editing" data-figure="in_process_editing" data-title="S3: live in-process editing and re-anchoring">
-      <figcaption><b>S3 — Editing a world that never stops running.</b> Top row: executable white-box views used for click-on-video entity picking, collision-aware spatial editing and viewpoint control. Bottom row: the corresponding neural renders, holding structural fidelity and style coherence across coastal and neon environments. Entity locks isolate the edited subject while other actors keep simulating, and undo/redo restores prior checkpoints cleanly.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="S4 · Hands" data-figure="hand_interaction" data-title="S4: embodied and first-person hand interaction">
-      <figcaption><b>S4 — Reaching, grasping, carrying.</b> Each panel pairs the neural render with its live white-box proxy inset across four temporal phases. Row 1: anatomical elbow and wrist IK reaching a door handle. Row 2: a two-hand carry keeping both composite palms flush against the carton walls — verified across all 92 sampled carry frames with zero floating gap. Row 3: a first-person viewmodel hand reaching, grasping and retracting in sync with live hand-state prompts.</figcaption>
-    </figure>
-    <figure class="switcher-figure" data-tab="Runtime" data-figure="runtime_pipeline" data-title="Interactive streaming runtime">
-      <figcaption><b>The runtime that ties it together.</b> Physics, user interaction and rendering run asynchronously over the shared Scene IR. When camera and scene are still, rendering pauses to prevent drift and resumes on any motion or edit. Prompts describe only visible entities, realized motion and active hand interactions, so semantics update without disturbing spatial structure.</figcaption>
-    </figure>
-  </div>
-
-  <div class="findings-pair" style="margin-top:56px">
-    <div class="chart-card">
-      <h3>Command latency</h3>
-      <p class="card-lede">Edits are routed by how much thinking they need, so the common case never waits on a model.</p>
-      <ul class="kv-list">
-        <li><span class="lab">Tier 0 — client disambiguation<small>in the browser</small></span><b>&lt;1<small>ms</small></b></li>
-        <li><span class="lab">Tier 1 — collision-aware 3D solver<small>deterministic</small></span><b>&lt;5<small>ms</small></b></li>
-        <li><span class="lab">Tier 2 — intent router<small>fast model call</small></span><b>≤2.5<small>s</small></b></li>
-        <li><span class="lab">Tier 3 — full multimodal planner<small>multi-step requests</small></span><b>3–15<small>s</small></b></li>
-        <li><span class="lab">Commit-time guard overhead<small>negative constraints and isolation</small></span><b>&lt;2<small>ms</small></b></li>
-      </ul>
-    </div>
-    <div class="chart-card">
-      <h3>Streaming A/B, 2×A800</h3>
-      <p class="card-lede">Pacing proxy uploads to what the scene is doing — 12 Hz while moving, 4 Hz while still — beats a fixed 6 Hz baseline on latency at every percentile, with throughput slightly up.</p>
-      <ul class="kv-list">
-        <li><span class="lab">Client end-to-end P95<small>1762.5 ms → 1535.1 ms</small></span><b>−12.9<small>%</small></b></li>
-        <li><span class="lab">Server P95<small>1681.3 ms → 1457.7 ms</small></span><b>−13.3<small>%</small></b></li>
-        <li><span class="lab">Chunk generation P50<small>878.3 ms → 820.4 ms</small></span><b>−6.6<small>%</small></b></li>
-        <li><span class="lab">Streaming throughput<small>13.34 → 13.75 FPS</small></span><b>+3.1<small>%</small></b></li>
-        <li><span class="lab">Automated regression suite<small>315 Python + 251 Node, 0 failures</small></span><b>566<small>passing</small></b></li>
-      </ul>
-    </div>
-  </div>
-  <p class="note">Hand-interaction clips are checked against their perspective-locked opening cover: SSIM 0.968 for the third-person door grasp, 0.972 for the two-hand carry, 0.951 for the first-person viewmodel hand.</p>
-</section>
-
-<!-- ============ render gallery ============ -->
-<section class="cases-section" id="renders" aria-label="Render showcase">
-  <div class="section-heading section">
-    <span class="eyebrow">Render showcase</span>
-    <h2>Same geometry.<br>Whatever world you want.</h2>
-    <p><span data-stat="cases">11</span> rollouts from the deployed four-step streaming renderer, spanning running engines, reconstructed real scenes, open-domain footage and an engine it has never seen — <span data-stat="frames">2,490</span> frames in total, all at native 864×480 with no second compression pass on the model's own output. Open any card for the four-up comparison against its inputs, the reference frame and the window prompt.</p>
-  </div>
-  <div id="case-rows"></div>
-
-  <div class="section compare-section">
-    <div class="section-heading compact">
-      <h2>Drag to compare.</h2>
-      <p>Drag the handle across each pair. Three put an untextured input channel against the frame the renderer produced from it; the last puts that frame against the real video.</p>
-    </div>
-    <div class="compare-grid" id="compare-grid"></div>
-  </div>
-
-  <div class="section">
-    <div class="section-heading compact">
-      <h2>What the model is given.</h2>
-      <p>One clip, three moments, every channel. The first three rows are the entire input besides a reference frame and a sentence of text; the fourth is what comes out; the fifth is what actually happened.</p>
-    </div>
-    <div class="kf-grid" id="kf-grid"></div>
-    <p class="note">First-person interaction inside a running engine, frames 40, 200 and 385 of 401. Clay shading, depth and normals are rendered from the same simulation step as the ground-truth frame.</p>
-  </div>
-</section>
-
-<!-- ============ real time ============ -->
-<section class="section bordered reveal" id="realtime" aria-label="Real-time streaming">
-  <div class="section-heading">
-    <span class="eyebrow">Real time</span>
-    <h2>From 1.77 FPS<br>to 30 and past it.</h2>
-    <p>Interactive streaming needs causal generation at low latency. The bidirectional teacher is adapted to block-causal attention, compressed into a four-step student by distilling interval-averaged velocity, and then deployed with KV reuse within a chunk, turn-aware cache resets, a lightweight decoder and graph replay.</p>
-  </div>
-  <div class="chart-panel">
-    <div class="viz-card">
-      <div class="card-head">
-        <h3 class="card-title">Complete throughput at 480×864, reference cache through video out</h3>
-        <p class="legend">
-          <span><i class="k-sq" style="--c:var(--geo)"></i>Stage 1 causal teacher</span>
-          <span><i class="k-sq" style="--c:#6fb3a4"></i>Stage 2 student, standalone</span>
-          <span><i class="k-sq" style="--c:var(--render)"></i>Deployed streaming</span>
-        </p>
-      </div>
-      <div id="throughput-chart"></div>
-    </div>
-    <p class="note">Four-step sampling is the default: it reaches the highest fidelity of the distilled schedules while already clearing the 30 FPS real-time threshold. The reduced-step schedules stay available for latency-critical use, trading fidelity gradually.</p>
-  </div>
-
-  <div class="metric-grid" style="margin-top:56px">
-    <div>
-      <h3>Reuse the prefix</h3>
-      <p>During few-step denoising of a chunk, the clean history prefix does not change between steps. Its keys and values are computed once on the first step and reused, with retained history capped at a compact sliding budget.</p>
-    </div>
-    <div>
-      <h3>Reset on the turn</h3>
-      <p>A rapid camera turn invalidates stale spatial context. The runtime watches relative yaw, total 3D rotation and anchor age; past threshold it clears the generated video prefix, promotes the current pose to the new anchor, and keeps the reference plane and decoder state.</p>
-    </div>
-    <div>
-      <h3>Freeze when nothing moves</h3>
-      <p>When camera and scene are both still, rendering pauses rather than generating frames that can only drift, and resumes the moment anything moves or is edited.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ conditioning study ============ -->
-<section class="section bordered reveal" id="conditions" aria-label="Conditioning study">
-  <div class="section-heading">
-    <span class="eyebrow">Conditioning study</span>
-    <h2>Every input<br>has a job.</h2>
-    <p>The bidirectional teacher was trained with six conditioning branches, so it can be asked to render with any of them removed. Below, the same four held-out scenes are generated with all inputs, then with the prompt, the reference image or one of the geometry channels taken away.</p>
-  </div>
-  <div class="tabs seg" id="cond-tabs" role="tablist" aria-label="Scene"></div>
-  <div class="cond-grid" id="cond-grid"></div>
-  <p class="note">All tiles: 81 frames at 864×480, 30 sampling steps, shift 5, CFG 1 so that conditions are directly comparable. Δ is against the all-inputs render of the same scene with the same seed.</p>
-
-  <div class="chart-panel" style="margin-top:56px">
-    <div class="viz-card">
-      <div class="card-head">
-        <h3 class="card-title">Mean PSNR across the matched CFG-1 windows</h3>
-        <p class="legend">
-          <span><i class="k-sq" style="--c:var(--render)"></i>All inputs</span>
-          <span><i class="k-sq" style="--c:var(--geo)"></i>One input removed</span>
-        </p>
-      </div>
-      <div id="cond-chart"></div>
-    </div>
-    <p class="note">Removing the reference image costs the most by a wide margin: without it the renderer has to invent an appearance, and pixel-wise agreement with the paired video collapses even though the geometry is still obeyed. Dropping one geometry channel barely moves the number — depth and normals carry overlapping information, which is why the architecture fuses them into a single gated control input.</p>
-  </div>
-</section>
-
-<!-- ============ results ============ -->
-<section class="section bordered reveal" id="results" aria-label="Results">
-  <div class="section-heading">
-    <span class="eyebrow">Results</span>
-    <h2>Where it is strong,<br>and where it is guessing.</h2>
-    <p>Two evaluations. The deployed four-step student is scored per rollout against its paired video; the bidirectional teacher is scored on a fixed 81-frame evaluation suite. Scores are only meaningful within a geometry source — a coarse reconstructed proxy and a synchronized engine capture are not describing the same thing.</p>
-  </div>
-
-  <div class="chart-panel">
-    <div class="viz-card">
-      <div class="card-head">
-        <h3 class="card-title">Deployed four-step student — SSIM per rollout against the paired video</h3>
-        <p class="legend">
-          <span><i class="k-sq" style="--c:var(--accent)"></i>Open-domain real video</span>
-          <span><i class="k-sq" style="--c:var(--render)"></i>Engine capture</span>
-          <span><i class="k-sq" style="--c:var(--geo)"></i>Reconstructed clay</span>
-        </p>
-      </div>
-      <div id="fidelity-chart"></div>
-    </div>
-    <p class="note">Open-domain real video scores highest because its geometry is estimated from the very frames being reconstructed. Reconstructed clay scores lowest because a coarse proxy leaves the most to invent — which is exactly what makes those clips the interesting ones.</p>
-  </div>
-
-  <div class="chart-panel" style="margin-top:56px">
-    <div class="viz-card">
-      <div class="card-head">
-        <h3 class="card-title">Bidirectional teacher — mean PSNR by geometry source, 81-frame suite</h3>
-        <p class="legend">
-          <span>30 steps · shift 5 · CFG 5</span>
-        </p>
-      </div>
-      <div id="group-chart"></div>
-    </div>
-  </div>
-
-  <div class="subhead">Every case in the evaluation suite</div>
-  <p class="subnote">All <span data-stat="evalCfg5">22</span> full-condition cases from the fixed suite, grouped by geometry source. <em>Valid geometry</em> is the fraction of pixels with usable depth and normals after sky exclusion and validity masking.</p>
-  <div class="table-scroll">
-    <table id="eval-table">
-      <thead>
-        <tr>
-          <th class="l">Scene</th><th class="l">Case id</th><th>PSNR (dB)</th>
-          <th>RGB MAE</th><th>Valid geometry</th><th>Prompt tokens</th>
-        </tr>
-      </thead>
-      <tbody id="eval-body"></tbody>
-    </table>
-  </div>
-  <p class="note">PSNR and RGB MAE measure closeness to the paired video. They say nothing about whether the scene semantics, camera path and occlusions are right — inspect those visually, especially where the reference appearance was withheld.</p>
-</section>
-
-<!-- ============ limitations ============ -->
-<section class="section bordered reveal" id="limitations" aria-label="Limitations">
-  <div class="section-heading">
-    <h2>What it does not do yet.</h2>
-  </div>
-  <div class="limits">
-    <div>
-      <h3>Rigid bodies, not continuum</h3>
-      <p>The executable substrate models rigid bodies, terrain heightfields and articulated mechanisms. Deformable cloth, wind-driven foliage, granular materials and coupled fluids are outside it, and extending the Scene IR and the canonical geometry stream to cover them is the obvious next step.</p>
-    </div>
-    <div>
-      <h3>Information flows one way</h3>
-      <p>White-box geometry strictly governs neural pixels; visual observation writes back semantic descriptions, never 3D topology. A verified loop in which confident multi-view detail refines coarse proxy geometry — without breaking physical validity — does not exist yet.</p>
-    </div>
-    <div>
-      <h3>Scoring is source-bound</h3>
-      <p>Paired SSIM and PSNR are comparable within a geometry source and misleading across sources. A coarse reconstructed proxy legitimately scores lower than a synchronized engine capture of the same layout, so numbers should be read per source, not ranked across them.</p>
-    </div>
-    <div>
-      <h3>Rendering cost scales with players</h3>
-      <p>Each participant gets a dedicated GPU lane. Amortizing multi-participant rendering across dense agent populations through shared 3D-grounded feature representations remains open.</p>
-    </div>
-  </div>
+  <div class="wall" id="wall"></div>
 </section>
 
 <!-- ============ citation ============ -->
@@ -464,41 +167,10 @@
 <footer>
   <a class="brand" href="#">WorldScape 3.0</a>
   <a href="#paper">Paper</a>
-  <a href="#renders">Renders</a>
-  <a href="#results">Results</a>
+  <a href="#idea">Idea</a>
+  <a href="#cases">Cases</a>
   <a href="#">Back to top ↑</a>
 </footer>
-
-<dialog id="case-dialog" aria-labelledby="dialog-title">
-  <button class="dialog-close" id="dialog-close" type="button" aria-label="Close case">×</button>
-  <div class="dialog-body">
-    <div class="dialog-media">
-      <span class="mtitle" id="dlg-gen-title">Model output</span>
-      <video id="dlg-generated" muted loop playsinline controls preload="none"></video>
-      <div id="dlg-cmp-wrap">
-        <span class="mtitle" id="dlg-cmp-title">Four-up comparison</span>
-        <video id="dlg-comparison" muted loop playsinline controls preload="none"></video>
-      </div>
-    </div>
-    <div class="dialog-copy">
-      <span class="eyebrow" id="dlg-eyebrow"></span>
-      <h2 id="dialog-title"></h2>
-      <p class="lede" id="dlg-lede"></p>
-      <div class="outcome" id="dlg-outcome"></div>
-      <figure class="dlg-ref" id="dlg-ref-box">
-        <img id="dlg-ref" alt="Appearance reference given to the renderer">
-        <figcaption id="dlg-ref-cap"></figcaption>
-      </figure>
-      <span class="eyebrow" id="dlg-prompt-title"></span>
-      <p class="dlg-prompt" id="dlg-prompt"></p>
-      <div class="dialog-nav">
-        <button id="dlg-prev" type="button">← Previous</button>
-        <span id="dlg-pos"></span>
-        <button id="dlg-next" type="button">Next →</button>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <dialog id="figure-dialog" aria-labelledby="figure-title">
   <button class="figure-close dialog-close" type="button" aria-label="Close figure">×</button>
