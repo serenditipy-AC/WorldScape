@@ -21,7 +21,7 @@
     <span class="brand-ver">3.0</span>
   </div>
   <nav aria-label="Main navigation">
-    <a href="#whitebox">White-Box</a><a href="#paper">Paper</a><a href="#idea">Idea</a><a href="#cases">Cases</a><a href="#citation">Citation</a>
+    <a href="#paper">Paper</a><a href="#idea">Idea</a><a href="#whitebox">White-Box</a><a href="#cases">Cases</a><a href="#citation">Citation</a>
   </nav>
 </header>
 
@@ -35,50 +35,6 @@
     <div class="ring-stage" id="ring-stage"></div>
     <button class="ring-arrow prev" id="ring-prev" type="button" aria-label="Previous scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
     <button class="ring-arrow next" id="ring-next" type="button" aria-label="Next scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
-  </div>
-</section>
-
-<!-- ============ whitebox ============ -->
-<section class="whitebox bordered" id="whitebox" aria-label="Interactive White-Box Spaces">
-  <div class="whitebox-heading reveal">
-    <span class="eyebrow">White-Box Spaces</span>
-    <h2>Explore the executable 3D space<br>behind the renders.</h2>
-    <p>Every world begins as a physically grounded white-box Scene IR. Watch the automatic camera tour or take over directly—drag to look around, scroll to zoom, and press WASD to walk through the 3D white-box geometry.</p>
-  </div>
-
-  <div class="wb3d-shell reveal">
-    <div class="wb3d-stage" id="wb3d-stage" tabindex="0" aria-label="Interactive 3D white-box world viewer">
-      <div class="wb3d-canvas-wrap" id="wb3d-canvas-wrap"></div>
-
-      <div class="wb3d-hud-top">
-        <div class="wb3d-pill wb3d-badge">
-          <span class="wb3d-dot" id="wb3d-dot" aria-hidden="true"></span>
-          <span class="wb3d-status" id="wb3d-status">Auto-tour</span>
-          <span class="wb3d-sep" aria-hidden="true">·</span>
-          <strong class="wb3d-title" id="wb3d-title">Curved Canopy Plaza</strong>
-        </div>
-
-        <div class="wb3d-actions">
-          <button class="wb3d-pill wb3d-btn active" id="wb3d-tour" type="button" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <span class="lbl">Pause tour</span>
-          </button>
-          <button class="wb3d-pill wb3d-btn" id="wb3d-reset" type="button" aria-label="Reset camera view">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
-            <span class="lbl">Reset</span>
-          </button>
-          <button class="wb3d-pill wb3d-btn" id="wb3d-fs" type="button" aria-pressed="false" aria-label="Toggle fullscreen">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-            <span class="lbl">Fullscreen</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="wb3d-hint">Drag to orbit · Right-drag to pan · Scroll to zoom · WASD to walk</div>
-      <div class="wb3d-loading show" id="wb3d-loading" role="status" aria-live="polite">Loading 3D white-box space…</div>
-    </div>
-
-    <div class="wb3d-switcher" id="wb3d-switcher" role="tablist" aria-label="Select white-box 3D space"></div>
   </div>
 </section>
 
@@ -176,6 +132,50 @@
   </article>
 </section>
 
+<!-- ============ whitebox ============ -->
+<section class="whitebox bordered" id="whitebox" aria-label="Interactive White-Box Spaces">
+  <div class="whitebox-heading reveal">
+    <span class="eyebrow">White-Box Spaces</span>
+    <h2>Explore the executable 3D space<br>behind the renders.</h2>
+    <p>Every world begins as a physically grounded white-box Scene IR. Watch the automatic camera tour or take over directly—drag to look around, scroll to zoom, and press WASD to walk through the 3D white-box geometry.</p>
+  </div>
+
+  <div class="wb3d-shell reveal">
+    <div class="wb3d-stage" id="wb3d-stage" tabindex="0" aria-label="Interactive 3D white-box world viewer">
+      <div class="wb3d-canvas-wrap" id="wb3d-canvas-wrap"></div>
+
+      <div class="wb3d-hud-top">
+        <div class="wb3d-pill wb3d-badge">
+          <span class="wb3d-dot" id="wb3d-dot" aria-hidden="true"></span>
+          <span class="wb3d-status" id="wb3d-status">Auto-tour</span>
+          <span class="wb3d-sep" aria-hidden="true">·</span>
+          <strong class="wb3d-title" id="wb3d-title">Curved Canopy Plaza</strong>
+        </div>
+
+        <div class="wb3d-actions">
+          <button class="wb3d-pill wb3d-btn active" id="wb3d-tour" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span class="lbl">Pause tour</span>
+          </button>
+          <button class="wb3d-pill wb3d-btn" id="wb3d-reset" type="button" aria-label="Reset camera view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+            <span class="lbl">Reset</span>
+          </button>
+          <button class="wb3d-pill wb3d-btn" id="wb3d-fs" type="button" aria-pressed="false" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <span class="lbl">Fullscreen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="wb3d-hint">Drag to orbit · Right-drag to pan · Scroll to zoom · WASD to walk</div>
+      <div class="wb3d-loading show" id="wb3d-loading" role="status" aria-live="polite">Loading 3D white-box space…</div>
+    </div>
+
+    <div class="wb3d-switcher" id="wb3d-switcher" role="tablist" aria-label="Select white-box 3D space"></div>
+  </div>
+</section>
+
 <!-- ============ cases ============ -->
 <section class="cases" id="cases" aria-label="Cases">
   <div class="cases-heading reveal">
@@ -212,9 +212,9 @@
 
 <footer>
   <a class="brand" href="#">WorldScape 3.0</a>
-  <a href="#whitebox">White-Box</a>
   <a href="#paper">Paper</a>
   <a href="#idea">Idea</a>
+  <a href="#whitebox">White-Box</a>
   <a href="#cases">Cases</a>
   <a href="#">Back to top ↑</a>
 </footer>
