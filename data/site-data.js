@@ -2,7 +2,7 @@
    Every video is the model's own output (assets/clips, built by tools/clips.sh);
    no ground-truth footage is shown anywhere on the page. */
 window.SITE = {
-  clipRevision: "20261210-red-box",
+  clipRevision: "20261210-castle-cases",
   /* ---------------- hero ring ----------------
      Four kinds of scene, three clips each. The three clips of a kind sit side
      by side on the ring and are brought to the front together. */
@@ -46,11 +46,11 @@ window.SITE = {
     next: "Next",
   },
 
-  /* The original clip order with the three marked cases replaced. */
+  /* The original clip order with the marked cases replaced. */
   casePages: [
     [
       { id: "hk-street", title: "Hong Kong street", note: "Engine capture" },
-      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
+      { id: "clay-300s-03", title: "Jura snow ridge", note: "5 min rollout" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
@@ -64,7 +64,7 @@ window.SITE = {
       { id: "banked-racer", title: "Banked concrete racer", note: "Held-out track" },
       { id: "ue-04-school-cartoon-japanese", title: "Japanese school rooftop", note: "UE capture · 2 min" },
       { id: "valley-path", title: "Alpine valley path", note: "Open-domain video" },
-      { id: "castle-courtyard", title: "Medieval castle courtyard", note: "Unseen engine" },
+      { id: "clay-120s-03-at-058s", title: "Wuhan riverfront promenade", note: "2 min rollout" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "mall-corridor", title: "Mall glass corridor", note: "Open-domain video" },
       { id: "racer-chase", title: "Chase camera", note: "Engine capture" },
@@ -84,14 +84,14 @@ window.SITE = {
       { id: "ue-04-school-cartoon-japanese", title: "Japanese school rooftop", note: "UE capture · 2 min" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "meadow-path", title: "Meadow path", note: "Open-domain video" },
-      { id: "castle-courtyard", title: "Medieval castle courtyard", note: "Unseen engine" },
+      { id: "clay-120s-03-at-058s", title: "Wuhan riverfront promenade", note: "2 min rollout" },
       { id: "clay-300s-02", title: "Kraków street drive", note: "5 min rollout" },
       { id: "desert-canyon", title: "Red-rock canyon road", note: "Reconstructed white-box" },
       { id: "racer-chase", title: "Chase camera", note: "Engine capture" },
       { id: "aerial-forest", title: "Aerial forest road", note: "Reconstructed white-box" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
       { id: "valley-path", title: "Alpine valley path", note: "Open-domain video" },
-      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
+      { id: "clay-300s-03", title: "Jura snow ridge", note: "5 min rollout" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
       { id: "desert-explorer", title: "Desert explorer", note: "Engine capture" },
@@ -106,7 +106,7 @@ window.SITE = {
       { id: "ue-03-landscape-canyon", title: "Sandstone canyon walk", note: "UE capture · 2 min" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "hk-street", title: "Hong Kong street", note: "Engine capture" },
-      { id: "castle-courtyard", title: "Medieval castle courtyard", note: "Unseen engine" },
+      { id: "clay-120s-03-at-058s", title: "Wuhan riverfront promenade", note: "2 min rollout" },
       { id: "mall-corridor", title: "Mall glass corridor", note: "Open-domain video" },
       { id: "desert-canyon", title: "Red-rock canyon road", note: "Reconstructed white-box" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
@@ -115,7 +115,7 @@ window.SITE = {
       { id: "dusk-street", title: "Dusk shopfront street", note: "Reconstructed white-box" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
-      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
+      { id: "clay-300s-03", title: "Jura snow ridge", note: "5 min rollout" },
       { id: "meadow-path", title: "Meadow path", note: "Open-domain video" },
       { id: "forest-trail", title: "Forest understory", note: "Reconstructed white-box" },
       { id: "clay-300s-02", title: "Kraków street drive", note: "5 min rollout" },
