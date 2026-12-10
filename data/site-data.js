@@ -7,7 +7,6 @@ window.SITE = {
      by side on the ring and are brought to the front together. */
   hero: [
     {
-      tab: "City streets",
       label: "City streets",
       clips: [
         { id: "hk-street", title: "Hong Kong street" },
@@ -16,7 +15,6 @@ window.SITE = {
       ],
     },
     {
-      tab: "Interaction",
       label: "First- and third-person interaction",
       clips: [
         { id: "container-fps", title: "Container yard, first person" },
@@ -25,7 +23,6 @@ window.SITE = {
       ],
     },
     {
-      tab: "Driving",
       label: "Driving at speed",
       clips: [
         { id: "banked-racer", title: "Banked racer, held-out track" },
@@ -34,7 +31,6 @@ window.SITE = {
       ],
     },
     {
-      tab: "Clay to photoreal",
       label: "From coarse white-box clay",
       clips: [
         { id: "desert-canyon", title: "Red-rock canyon road" },

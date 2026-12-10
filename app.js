@@ -62,13 +62,12 @@
   /* ---------------- hero ring ----------------
      Twelve clips on an elliptical ring, three per scene type. The trio of the
      active type sits at the front; the ring turns to the next trio on a timer,
-     by tab, arrow, key or drag. Cards always face the viewer: depth only sets
+     by arrow, key or drag. Cards always face the viewer: depth only sets
      their scale, height and opacity. Clips at the back are paused. */
   function hero() {
     const groups = SITE.hero || [];
     const ring = $("#ring");
     const stage = $("#ring-stage");
-    const tabs = $("#hero-tabs");
     if (!ring || !stage || !groups.length) return;
 
     const cards = [];
@@ -99,15 +98,6 @@
       stage.append(card);
       c.card = card;
       c.v = v;
-    });
-
-    const tabBtns = groups.map((g, gi) => {
-      const b = el("button", "", `<span class="t">${g.tab}</span><span class="fill"></span>`);
-      b.type = "button";
-      b.setAttribute("role", "tab");
-      b.addEventListener("click", () => go(gi));
-      tabs && tabs.append(b);
-      return b;
     });
 
     /* angle that puts the whole front row of the active type at the front */
@@ -180,11 +170,6 @@
     function setActive(gi, first) {
       active = gi;
       dwell = 0;
-      tabBtns.forEach((b, j) => {
-        b.classList.toggle("active", j === gi);
-        b.setAttribute("aria-selected", j === gi ? "true" : "false");
-        $(".fill", b).style.transform = "scaleX(0)";
-      });
       ring.setAttribute("aria-label", `Rendered rollouts: ${groups[gi].label}`);
     }
 
@@ -213,8 +198,6 @@
       }
       if (reduced || !visible || hovering || dragging || document.hidden) return;
       dwell += dt;
-      const f = $(".fill", tabBtns[active]);
-      if (f) f.style.transform = `scaleX(${Math.min(1, dwell / DWELL).toFixed(4)})`;
       if (dwell >= DWELL) go(active + 1, true);
     }
 
