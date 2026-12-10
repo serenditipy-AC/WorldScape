@@ -261,10 +261,7 @@
   }
 
   /* ---------------- cases: paged wall ----------------
-     Three pages, six rows each, one page on screen. Every page holds the
-     whole clip pool in a different order; the first four clips of a page are
-     the big tiles, and BIG_CELLS moves them somewhere else on every page so
-     the wall re-composes as you turn it. Only the current page plays. */
+     The first four clips use the original featured positions on each page. */
   const BIG_CELLS = [
     [[1, 1], [5, 4], [1, 5], [5, 1]],
     [[3, 1], [1, 3], [5, 3], [3, 5]],
@@ -284,8 +281,7 @@
     let visible = true;
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 900));
 
-    /* only tiles at least half on screen play, so a page costs a dozen
-       decoders rather than all twenty-four */
+    /* Play only the tiles in view on the active page. */
     const onScreen = new Set();
     const seen = "IntersectionObserver" in window
       ? new IntersectionObserver((es) => {
@@ -296,16 +292,15 @@
 
 
     const built = pages.map((list, pi) => {
+      const cells = BIG_CELLS[pi % BIG_CELLS.length];
       const page = el("div", "case-page");
       page.dataset.page = pi;
       page.setAttribute("role", "group");
       page.setAttribute("aria-label", `Page ${pi + 1} of ${pages.length}`);
-      const cells = BIG_CELLS[pi % BIG_CELLS.length];
       const tiles = list.map((c, i) => {
         const big = i < cells.length;
         const t = el("figure", "case-tile" + (big ? " big" : ""));
         if (big) {
-          /* only the wide grid uses these; the phone layout lets tiles flow */
           t.style.setProperty("--gr", cells[i][1]);
           t.style.setProperty("--gc", cells[i][0]);
         }
@@ -361,15 +356,30 @@
       if (e.key === "ArrowRight") { e.preventDefault(); show(active + 1); }
     });
 
-    /* swipe on touch screens; ignored when the gesture is mostly vertical */
+    /* Swipe or drag horizontally while leaving vertical page scrolling alone. */
     let x0 = null, y0 = null;
-    stage.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; });
+    stage.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      x0 = e.clientX;
+      y0 = e.clientY;
+    });
     stage.addEventListener("pointerup", (e) => {
-      if (x0 == null) return;
+      if (!e.isPrimary || x0 == null) return;
       const dx = e.clientX - x0, dy = e.clientY - y0;
       x0 = null;
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) show(active + (dx < 0 ? 1 : -1));
     });
+    stage.addEventListener("pointercancel", (e) => { if (e.isPrimary) x0 = null; });
+
+    /* Trackpad momentum belongs to the same page turn as the initial swipe. */
+    let lastHorizontalWheel = -Infinity;
+    stage.addEventListener("wheel", (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
+      e.preventDefault();
+      const now = e.timeStamp;
+      if (now - lastHorizontalWheel > 240) show(active + Math.sign(e.deltaX));
+      lastHorizontalWheel = now;
+    }, { passive: false });
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([e]) => {
