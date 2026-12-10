@@ -45,11 +45,11 @@ window.SITE = {
     next: "Next",
   },
 
-  /* The original clip order with the three marked cases replaced. */
+  /* The original clip order with the marked cases replaced. */
   casePages: [
     [
       { id: "hk-street", title: "Hong Kong street", note: "Engine capture" },
-      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
+      { id: "clay-060s-01", title: "Mountain village stone lane", note: "1 min rollout" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
@@ -90,7 +90,7 @@ window.SITE = {
       { id: "aerial-forest", title: "Aerial forest road", note: "Reconstructed white-box" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
       { id: "valley-path", title: "Alpine valley path", note: "Open-domain video" },
-      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
+      { id: "clay-060s-01", title: "Mountain village stone lane", note: "1 min rollout" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
       { id: "desert-explorer", title: "Desert explorer", note: "Engine capture" },
@@ -114,7 +114,7 @@ window.SITE = {
       { id: "dusk-street", title: "Dusk shopfront street", note: "Reconstructed white-box" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
-      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
+      { id: "clay-060s-01", title: "Mountain village stone lane", note: "1 min rollout" },
       { id: "meadow-path", title: "Meadow path", note: "Open-domain video" },
       { id: "forest-trail", title: "Forest understory", note: "Reconstructed white-box" },
       { id: "clay-300s-02", title: "Kraków street drive", note: "5 min rollout" },
