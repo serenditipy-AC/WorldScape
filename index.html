@@ -30,16 +30,12 @@
 <section class="hero" id="overview" aria-label="WorldScape 3.0">
   <h1 class="rise" style="--d:0s">WorldScape <span class="v">3.0</span></h1>
   <p class="hero-subtitle rise" style="--d:.08s">Reality-Grounded Agentic World Models<br>for Open-Ended Interaction</p>
-  <div class="ring rise" style="--d:.16s" id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Rendered rollouts, two per scene type">
+  <div class="ring rise" style="--d:.16s" id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Rendered rollouts, three per scene type">
     <div class="ring-stage" id="ring-stage"></div>
     <button class="ring-arrow prev" id="ring-prev" type="button" aria-label="Previous scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
     <button class="ring-arrow next" id="ring-next" type="button" aria-label="Next scene type"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
   </div>
   <div class="hero-tabs rise" style="--d:.26s" id="hero-tabs" role="tablist" aria-label="Scene type"></div>
-  <div class="ring-caption rise" style="--d:.34s" id="hero-caption" aria-live="polite">
-    <h2 id="hero-label"></h2>
-    <p id="hero-description"></p>
-  </div>
 </section>
 
 <!-- ============ paper ============ -->
@@ -57,7 +53,7 @@
     </div>
     <div>
       <dt>Date</dt>
-      <dd>December 4, 2026</dd>
+      <dd>December 10, 2026</dd>
     </div>
   </dl>
 
@@ -88,40 +84,40 @@
 
   <article class="chapter">
     <div class="chapter-head">
-      <div class="chapter-title"><span class="chapter-no">4.1</span><h3>Agentic World Model and interactive inference</h3></div>
+      <div class="chapter-title"><h3>Agentic World Model and interactive inference</h3></div>
       <p>The world is a versioned, physically executable white-box Scene IR. From an opening frame and a prompt, Depth Anything 3 and a multimodal planner build a metric scene, a verification harness repairs it, and new regions are added as participants approach the boundary. Structural edits are verified before they take effect while physics and hand control keep running, and the live state drives the renderer asynchronously.</p>
     </div>
     <figure class="paper-figure" data-figure="agentic_runtime" data-title="Agentic World Model and interactive inference pipeline">
-      <figcaption><b>Agentic World Model and interactive inference pipeline.</b> (a) Build and expand. (b) Executable world: structural live edits (<i>v</i> → <i>v</i>+1) are separated from real-time physics and hand control (<i>k</i> → <i>k</i>+1). (c) Neural streaming: view-aware references, online prompts and adaptive white-box geometry drive the 5B Render World Model.</figcaption>
+      <figcaption><b>Agentic World Model and interactive inference pipeline.</b> (a) Build and expand. (b) Executable world: structural live edits (<i>v</i> → <i>v</i>+1) are separated from real-time physics and hand control (<i>k</i> → <i>k</i>+1). (c) Neural streaming: view-aware references, online prompts and adaptive white-box geometry drive the Render World Model.</figcaption>
     </figure>
     <div class="chapter-aside">
       <p>All assets from our Unreal Engine scenes are brought into one shared library for world construction, so a scene can use the buildings of one environment alongside the vehicles or props of another.</p>
     </div>
-    <figure class="paper-figure narrow" data-figure="ue_asset_library" data-title="Unreal Engine asset library">
-      <figcaption><b>Unreal Engine asset library.</b> Low-poly white-box building elements, vegetation, vehicles, street furniture and small props.</figcaption>
+    <figure class="paper-figure narrow" data-figure="ue_asset_library" data-title="Asset library">
+      <figcaption><b>Asset library.</b> Low-poly white-box building elements, vegetation, vehicles, street furniture and small props.</figcaption>
     </figure>
   </article>
 
   <article class="chapter">
     <div class="chapter-head">
-      <div class="chapter-title"><span class="chapter-no">4.2</span><h3>Training the Render World Model</h3></div>
-      <p>A bidirectional 5B renderer turns coarse geometry buffers into an RGB clip. Camera-axis depth and surface normals describe the visible geometry, an episode-initial frame anchors appearance, and a prompt describes the window. Depth and normals share one gated control input, and the model is trained with flow matching across 160 GPUs.</p>
+      <div class="chapter-title"><h3>Training the Render World Model</h3></div>
+      <p>A bidirectional renderer turns coarse geometry buffers into an RGB clip. Camera-axis depth and surface normals describe the visible geometry, an episode-initial frame anchors appearance, and a prompt describes the window. Depth and normals share one gated control input, and the model is trained with flow matching across 160 GPUs.</p>
     </div>
-    <figure class="paper-figure" data-figure="render_training" data-title="Training and sampling with the 5B Render World Model">
-      <figcaption><b>Training and sampling with the 5B Render World Model.</b> Fused depth and normal features enter the DiT with the noisy video latent; reference tokens are prepended and text arrives through cross-attention. The split views on the right pair coarse geometry with the corresponding renders.</figcaption>
+    <figure class="paper-figure" data-figure="render_training" data-title="Training and sampling with the Render World Model">
+      <figcaption><b>Training and sampling with the Render World Model.</b> Fused depth and normal features enter the DiT with the noisy video latent; reference tokens are prepended and text arrives through cross-attention. The split views on the right pair coarse geometry with the corresponding renders.</figcaption>
     </figure>
   </article>
 
   <article class="chapter">
     <div class="chapter-head">
-      <div class="chapter-title"><span class="chapter-no">4.3</span><h3>Real-time causal distillation</h3></div>
+      <div class="chapter-title"><h3>Real-time causal distillation</h3></div>
       <p>For interactive streaming, the bidirectional renderer is distilled into a few-step causal model in three stages: causal flow adaptation, causal ODE distillation and distribution-matching refinement. Within-chunk KV reuse, a bounded history and pose-anchored cache refresh keep long rollouts fast and free of ghosting, for real-time synthesis above 30 FPS.</p>
     </div>
   </article>
 
   <article class="chapter">
     <div class="chapter-head">
-      <div class="chapter-title"><span class="chapter-no">4.4</span><h3>Multi-agent extension and structured memory</h3></div>
+      <div class="chapter-title"><h3>Multi-agent extension and structured memory</h3></div>
       <p>One authoritative world on the CPU advances once per tick under a global clock. Each player's GPU lane extracts its own first-person white-box view from the shared snapshot and drives a dedicated streaming renderer.</p>
     </div>
     <figure class="paper-figure" data-figure="multiagent_pipeline" data-title="From white-box proxies to multi-agent online interaction">
@@ -143,7 +139,13 @@
     <h2>Rendered from white-box worlds.</h2>
     <p>Every clip is generated by the Render World Model from white-box depth and normals: engine captures, reconstructed real scenes, open-domain video, and engines it never saw in training.</p>
   </div>
-  <div class="wall" id="wall"></div>
+
+  <div class="case-viewer reveal" id="case-viewer" tabindex="0" aria-roledescription="carousel" aria-label="Rendered cases">
+    <div class="case-stage" id="case-stage"></div>
+    <button class="case-arrow prev" id="case-prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button class="case-arrow next" id="case-next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+  </div>
+  <div class="case-dots" id="case-dots" role="tablist" aria-label="Case page"></div>
 </section>
 
 <!-- ============ citation ============ -->

@@ -60,8 +60,8 @@
   }
 
   /* ---------------- hero ring ----------------
-     Eight clips on an elliptical ring, two per scene type. The pair of the
-     active type sits at the front; the ring turns to the next pair on a timer,
+     Twelve clips on an elliptical ring, three per scene type. The trio of the
+     active type sits at the front; the ring turns to the next trio on a timer,
      by tab, arrow, key or drag. Cards always face the viewer: depth only sets
      their scale, height and opacity. Clips at the back are paused. */
   function hero() {
@@ -74,9 +74,10 @@
     const cards = [];
     groups.forEach((g, gi) => g.clips.forEach((c) => cards.push({ ...c, g: gi })));
     const N = cards.length;
+    const M = groups[0].clips.length;   // clips brought to the front together
     const STEP = (2 * Math.PI) / N;
-    const DWELL = 6500;   // ms a pair holds the front
-    const TURN = 1250;    // ms to turn to the next pair
+    const DWELL = 6500;   // ms a trio holds the front
+    const TURN = 1250;    // ms to turn to the next trio
 
     const S0 = 0.42, S1 = 0.6;   // scale = S0 + S1·depth, capped at 1
     let cw = 380, ch = 211, RX = 530, RY = 220;
@@ -109,7 +110,8 @@
       return b;
     });
 
-    const targetFor = (gi) => -STEP / 2 - 2 * gi * STEP;
+    /* angle that puts the whole front row of the active type at the front */
+    const targetFor = (gi) => -((M - 1) / 2) * STEP - gi * M * STEP;
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const wrap = (a) => {
       a %= 2 * Math.PI;
@@ -121,16 +123,29 @@
     function measure() {
       const w = ring.clientWidth;
       const gap = w < 620 ? 10 : 24;
-      cw = w < 620 ? (w - 20 - gap) / 2 : Math.min(380, (Math.min(w, 1100) - 48 - gap) / 2.15);
+      /* Back out the card width that makes the M front cards span the widest
+         row the view can hold. The front row's chord across the ring is
+         2·cos(STEP/2)·(cw+gap), plus the half-widths of its two end cards. */
+      const room = Math.min(w, 1140) - 8;
+      const sSide = Math.min(1, S0 + S1 * (1 + Math.cos(STEP)) / 2);
+      const chord = 2 * Math.cos(STEP / 2);
+      cw = Math.min(360, (room - chord * gap) / (chord + sSide));
       ch = cw * (480 / 864);
       RX = (cw + gap) / (2 * Math.sin(STEP / 2));
       RY = ch * (w < 620 ? 0.95 : 1.05);
-      /* the back pair (d ≈ 0.04) is the highest card: leave just its height */
-      const top = 0.962 * RY + 0.5 * ch * (S0 + S1 * 0.038) + 10;
+      /* highest card once the ring is at rest: the one furthest back */
+      const rest = targetFor(0);
+      let rise = 0;
+      for (let k = 0; k < N; k++) {
+        const d = (1 + Math.cos(rest + k * STEP)) / 2;
+        rise = Math.max(rise, (1 - d) * RY + 0.5 * ch * Math.min(1, S0 + S1 * d));
+      }
+      const cy = rise + 10;
       ring.style.setProperty("--cw", cw.toFixed(1) + "px");
       ring.style.setProperty("--gap", gap + "px");
-      ring.style.setProperty("--cy", Math.round(top) + "px");
-      stage.style.height = Math.round(top + ch / 2 + 34) + "px";
+      ring.style.setProperty("--cy", Math.round(cy) + "px");
+      ring.style.setProperty("--spread", Math.round(RX * Math.sin(STEP) + 0.5 * cw * sSide) + "px");
+      stage.style.height = Math.round(cy + ch / 2 + 34) + "px";
       layout();
     }
 
@@ -147,7 +162,7 @@
         st.zIndex = String(Math.round(d * 100));
         st.opacity = (0.46 + 0.54 * Math.pow(d, 1.25)).toFixed(3);
         c.card.classList.toggle("front", d > 0.9);
-        c.front = d > 0.3;
+        c.front = d > 0.5;   // only the front row and its neighbours keep playing
       });
       syncVideos();
     }
@@ -162,18 +177,6 @@
       });
     }
 
-    function caption(gi, first) {
-      const g = groups[gi];
-      const cap = $("#hero-caption");
-      const fill = () => {
-        $("#hero-label").textContent = g.label;
-        $("#hero-description").textContent = g.description;
-      };
-      if (first || reduced) return fill();
-      cap.classList.add("swap");
-      setTimeout(() => { fill(); cap.classList.remove("swap"); }, 220);
-    }
-
     function setActive(gi, first) {
       active = gi;
       dwell = 0;
@@ -182,7 +185,7 @@
         b.setAttribute("aria-selected", j === gi ? "true" : "false");
         $(".fill", b).style.transform = "scaleX(0)";
       });
-      caption(gi, first);
+      ring.setAttribute("aria-label", `Rendered rollouts: ${groups[gi].label}`);
     }
 
     function go(gi, forward) {
@@ -237,8 +240,8 @@
       ring.classList.remove("dragging");
       if (!moved) return;
       dragging = false;
-      /* nearest pair centre */
-      const gi = Math.round((-STEP / 2 - base) / (2 * STEP));
+      /* nearest front-row centre */
+      const gi = Math.round((-((M - 1) / 2) * STEP - base) / (M * STEP));
       const g = ((gi % groups.length) + groups.length) % groups.length;
       setActive(g);
       anim = { from: base, to: base + wrap(targetFor(g) - base), t0: performance.now(), ms: 650 };
@@ -274,37 +277,126 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------------- case wall ----------------
-     Posters and sources attach a screen ahead of the viewport; clips play
-     while at least a third of them is visible. */
-  function wall() {
-    const host = $("#wall");
-    const list = SITE.wall || [];
-    if (!host || !list.length) return;
+  /* ---------------- cases: paged wall ----------------
+     Three pages, six rows each, one page on screen. Every page holds the
+     whole clip pool in a different order; the first four clips of a page are
+     the big tiles, and BIG_CELLS moves them somewhere else on every page so
+     the wall re-composes as you turn it. Only the current page plays. */
+  const BIG_CELLS = [
+    [[1, 1], [5, 4], [1, 5], [5, 1]],
+    [[3, 1], [1, 3], [5, 3], [3, 5]],
+    [[5, 1], [1, 2], [3, 4], [5, 5]],
+  ];
 
-    const near = "IntersectionObserver" in window
-      ? new IntersectionObserver((es) => es.forEach((e) => {
-          if (e.isIntersecting) { arm(e.target); near.unobserve(e.target); }
-        }), { rootMargin: "900px 0px" })
-      : null;
+  function cases() {
+    const pages = SITE.casePages || [];
+    const stage = $("#case-stage");
+    const viewer = $("#case-viewer");
+    const prev = $("#case-prev");
+    const next = $("#case-next");
+    const dots = $("#case-dots");
+    if (!stage || !pages.length) return;
+
+    let active = -1;
+    let visible = true;
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 900));
+
+    /* only tiles at least half on screen play, so a page costs a dozen
+       decoders rather than all twenty-four */
+    const onScreen = new Set();
     const seen = "IntersectionObserver" in window
-      ? new IntersectionObserver((es) => es.forEach((e) => {
-          if (e.isIntersecting && !reduced) play(e.target);
-          else e.target.pause();
-        }), { threshold: 0.34 })
+      ? new IntersectionObserver((es) => {
+          es.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+          sync();
+        }, { threshold: 0.45 })
       : null;
 
-    list.forEach((c, k) => {
-      const t = el("figure", "tile" + (c.big ? ` big f${c.big}` : ""));
-      t.style.setProperty("--i", k);
-      const v = video(c.id);
-      v.setAttribute("aria-label", c.title);
-      v.addEventListener("playing", () => t.classList.add("playing"), { once: true });
-      t.append(v, el("figcaption", "", `<b>${c.title}</b>${c.note ? `<span>${c.note}</span>` : ""}`));
-      host.append(t);
-      if (near) near.observe(v); else arm(v);
-      if (seen) seen.observe(v); else if (!reduced) play(v);
+
+    const built = pages.map((list, pi) => {
+      const page = el("div", "case-page");
+      page.dataset.page = pi;
+      page.setAttribute("role", "group");
+      page.setAttribute("aria-label", `Page ${pi + 1} of ${pages.length}`);
+      const cells = BIG_CELLS[pi % BIG_CELLS.length];
+      const tiles = list.map((c, i) => {
+        const big = i < cells.length;
+        const t = el("figure", "case-tile" + (big ? " big" : ""));
+        if (big) {
+          /* only the wide grid uses these; the phone layout lets tiles flow */
+          t.style.setProperty("--gr", cells[i][1]);
+          t.style.setProperty("--gc", cells[i][0]);
+        }
+        const v = video(c.id);
+        v.setAttribute("aria-label", c.title);
+        t.append(v, el("figcaption", "", `<b>${c.title}</b>${c.note ? `<span>${c.note}</span>` : ""}`));
+        page.append(t);
+        if (seen) seen.observe(v); else if (!reduced) play(v);
+        return { t, v };
+      });
+      stage.append(page);
+      return { page, tiles };
     });
+
+    /* every page shows its poster, but only the first is fetched up front */
+    built[0].tiles.forEach(({ v }) => (v.poster = v.dataset.poster));
+    idle(() => built.forEach((b, i) => i && b.tiles.forEach(({ v }) => (v.poster = v.dataset.poster))));
+
+    const dotBtns = pages.map((_, i) => {
+      const b = el("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", `Page ${i + 1}`);
+      b.addEventListener("click", () => show(i));
+      dots && dots.append(b);
+      return b;
+    });
+
+    function sync() {
+      built.forEach((b, i) => b.tiles.forEach(({ v }) => {
+        if (i === active && visible && !reduced && (!seen || onScreen.has(v))) play(v);
+        else v.pause();
+      }));
+    }
+
+    function show(pi) {
+      pi = (pi + pages.length) % pages.length;
+      if (pi === active) return;
+      built.forEach((b, i) => b.page.classList.toggle("active", i === pi));
+      dotBtns.forEach((d, i) => {
+        d.classList.toggle("active", i === pi);
+        d.setAttribute("aria-selected", i === pi ? "true" : "false");
+      });
+      active = pi;
+      built[pi].tiles.forEach(({ v }) => arm(v));
+      sync();
+    }
+
+    prev && prev.addEventListener("click", () => show(active - 1));
+    next && next.addEventListener("click", () => show(active + 1));
+    viewer && viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(active - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(active + 1); }
+    });
+
+    /* swipe on touch screens; ignored when the gesture is mostly vertical */
+    let x0 = null, y0 = null;
+    stage.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; });
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 == null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) show(active + (dx < 0 ? 1 : -1));
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        sync();
+      }, { threshold: 0.08 }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", sync);
+
+    show(0);
   }
 
   /* ---------------- figures: lazy img + zoom dialog ---------------- */
@@ -356,7 +448,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.classList.add("js");
     hero();
-    wall();
+    cases();
     figures();
     bib();
     reveal();
