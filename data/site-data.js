@@ -2,7 +2,7 @@
    Every video is the model's own output (assets/clips, built by tools/clips.sh);
    no ground-truth footage is shown anywhere on the page. */
 window.SITE = {
-  clipRevision: "20261210-one-case",
+  clipRevision: "20261210-red-box",
   /* ---------------- hero ring ----------------
      Four kinds of scene, three clips each. The three clips of a kind sit side
      by side on the ring and are brought to the front together. */
@@ -46,23 +46,23 @@ window.SITE = {
     next: "Next",
   },
 
-  /* The original case wall with the marked case replaced. */
+  /* The original clip order with the three marked cases replaced. */
   casePages: [
     [
       { id: "hk-street", title: "Hong Kong street", note: "Engine capture" },
-      { id: "clay-060s-01", title: "Mountain village stone lane", note: "1 min rollout" },
+      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
       { id: "meadow-path", title: "Meadow path", note: "Open-domain video" },
       { id: "desert-canyon", title: "Red-rock canyon road", note: "Reconstructed white-box" },
-      { id: "city-traffic", title: "City avenue", note: "Unseen engine" },
+      { id: "clay-300s-02", title: "Kraków street drive", note: "5 min rollout" },
       { id: "dusk-street", title: "Dusk shopfront street", note: "Reconstructed white-box" },
-      { id: "desert-temple", title: "Egyptian desert temple", note: "Unseen engine" },
+      { id: "ue-03-landscape-canyon", title: "Sandstone canyon walk", note: "UE capture · 2 min" },
       { id: "container-walk", title: "Container yard, third person", note: "Engine capture" },
       { id: "aerial-forest", title: "Aerial forest road", note: "Reconstructed white-box" },
       { id: "banked-racer", title: "Banked concrete racer", note: "Held-out track" },
-      { id: "temple-runner", title: "Temple runner", note: "Unseen engine" },
+      { id: "ue-04-school-cartoon-japanese", title: "Japanese school rooftop", note: "UE capture · 2 min" },
       { id: "valley-path", title: "Alpine valley path", note: "Open-domain video" },
       { id: "castle-courtyard", title: "Medieval castle courtyard", note: "Unseen engine" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
@@ -75,23 +75,23 @@ window.SITE = {
       { id: "forest-trail", title: "Forest understory", note: "Reconstructed white-box" },
     ],
     [
-      { id: "desert-temple", title: "Egyptian desert temple", note: "Unseen engine" },
+      { id: "ue-03-landscape-canyon", title: "Sandstone canyon walk", note: "UE capture · 2 min" },
       { id: "dusk-street", title: "Dusk shopfront street", note: "Reconstructed white-box" },
       { id: "banked-racer", title: "Banked concrete racer", note: "Held-out track" },
       { id: "container-walk", title: "Container yard, third person", note: "Engine capture" },
       { id: "hk-street", title: "Hong Kong street", note: "Engine capture" },
       { id: "alpine-railway", title: "Alpine railway", note: "Reconstructed white-box" },
-      { id: "temple-runner", title: "Temple runner", note: "Unseen engine" },
+      { id: "ue-04-school-cartoon-japanese", title: "Japanese school rooftop", note: "UE capture · 2 min" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "meadow-path", title: "Meadow path", note: "Open-domain video" },
       { id: "castle-courtyard", title: "Medieval castle courtyard", note: "Unseen engine" },
-      { id: "city-traffic", title: "City avenue", note: "Unseen engine" },
+      { id: "clay-300s-02", title: "Kraków street drive", note: "5 min rollout" },
       { id: "desert-canyon", title: "Red-rock canyon road", note: "Reconstructed white-box" },
       { id: "racer-chase", title: "Chase camera", note: "Engine capture" },
       { id: "aerial-forest", title: "Aerial forest road", note: "Reconstructed white-box" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
       { id: "valley-path", title: "Alpine valley path", note: "Open-domain video" },
-      { id: "clay-060s-01", title: "Mountain village stone lane", note: "1 min rollout" },
+      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
       { id: "desert-explorer", title: "Desert explorer", note: "Engine capture" },
@@ -103,7 +103,7 @@ window.SITE = {
     [
       { id: "banked-racer", title: "Banked concrete racer", note: "Held-out track" },
       { id: "aerial-forest", title: "Aerial forest road", note: "Reconstructed white-box" },
-      { id: "desert-temple", title: "Egyptian desert temple", note: "Unseen engine" },
+      { id: "ue-03-landscape-canyon", title: "Sandstone canyon walk", note: "UE capture · 2 min" },
       { id: "church-nave", title: "Sunlit church nave", note: "Reconstructed white-box" },
       { id: "hk-street", title: "Hong Kong street", note: "Engine capture" },
       { id: "castle-courtyard", title: "Medieval castle courtyard", note: "Unseen engine" },
@@ -111,14 +111,14 @@ window.SITE = {
       { id: "desert-canyon", title: "Red-rock canyon road", note: "Reconstructed white-box" },
       { id: "container-fps", title: "Container yard, first person", note: "Engine capture" },
       { id: "alpine-highway", title: "Alpine highway", note: "Open-domain video" },
-      { id: "temple-runner", title: "Temple runner", note: "Unseen engine" },
+      { id: "ue-04-school-cartoon-japanese", title: "Japanese school rooftop", note: "UE capture · 2 min" },
       { id: "dusk-street", title: "Dusk shopfront street", note: "Reconstructed white-box" },
       { id: "seaside-terrace", title: "Seaside terrace", note: "Engine capture" },
       { id: "alpine-bus", title: "Alpine road, bus and riders", note: "Open-domain video" },
-      { id: "clay-060s-01", title: "Mountain village stone lane", note: "1 min rollout" },
+      { id: "castle-keep", title: "Castle keep", note: "Unseen engine" },
       { id: "meadow-path", title: "Meadow path", note: "Open-domain video" },
       { id: "forest-trail", title: "Forest understory", note: "Reconstructed white-box" },
-      { id: "city-traffic", title: "City avenue", note: "Unseen engine" },
+      { id: "clay-300s-02", title: "Kraków street drive", note: "5 min rollout" },
       { id: "container-walk", title: "Container yard, third person", note: "Engine capture" },
       { id: "valley-path", title: "Alpine valley path", note: "Open-domain video" },
       { id: "racer-chase", title: "Chase camera", note: "Engine capture" },
