@@ -14,7 +14,8 @@
     return n;
   };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const clip = (id) => `assets/clips/${id}`;
+  const clipRevision = SITE.clipRevision ? `?v=${encodeURIComponent(SITE.clipRevision)}` : "";
+  const clip = (id, extension) => `assets/clips/${id}.${extension}${clipRevision}`;
 
   /* ---------------- scroll reveal ---------------- */
   function reveal() {
@@ -54,8 +55,8 @@
     v.setAttribute("muted", "");
     v.setAttribute("playsinline", "");
     v.preload = "none";
-    v.dataset.src = clip(id) + ".mp4";
-    v.dataset.poster = clip(id) + ".webp";
+    v.dataset.src = clip(id, "mp4");
+    v.dataset.poster = clip(id, "webp");
     return v;
   }
 
